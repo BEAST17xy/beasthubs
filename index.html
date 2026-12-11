@@ -1,902 +1,242 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEAST HUB — Gaming Community</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --bg: #060008;
-  --bg2: #0d0018;
-  --bg3: #130020;
-  --p: #a855f7;
-  --p2: #7c3aed;
-  --p3: #c084fc;
-  --p4: #e9d5ff;
-  --card-bg: rgba(15, 0, 28, 0.85);
-  --border: rgba(168, 85, 247, 0.18);
-  --border2: rgba(168, 85, 247, 0.32);
-  --text: #f3e8ff;
-  --muted: #9d7cbf;
-  --glow: rgba(168, 85, 247, 0.4);
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Outfit', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ─── PARTICLES CANVAS ─── */
-#bg-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ─── RADIAL GLOW BG ─── */
-.bg-glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 55% 50% at 20% 60%, rgba(124,58,237,0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(168,85,247,0.08) 0%, transparent 60%);
-}
-
-/* ─── NAV ─── */
-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  padding: 22px 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-}
-
-nav::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(6,0,8,0.7), transparent);
-  pointer-events: none;
-}
-
-.nav-inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
-.nav-logo {
-  font-family: 'Syne', sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  color: #fff;
-  text-decoration: none;
-}
-.nav-logo em { color: var(--p); font-style: normal; }
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 14px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.6);
-  text-decoration: none;
-  letter-spacing: 0.5px;
-  transition: color 0.2s;
-  position: relative;
-}
-
-.nav-links a.active { color: #fff; }
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px; left: 0; right: 0;
-  height: 1px;
-  background: var(--p);
-  transform: scaleX(0);
-  transition: transform 0.2s;
-}
-.nav-links a.active::after,
-.nav-links a:hover::after { transform: scaleX(1); }
-.nav-links a:hover { color: #fff; }
-
-.nav-socials {
-  position: fixed;
-  right: 28px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.nav-social-btn {
-  width: 40px; height: 40px;
-  background: rgba(15,0,28,0.7);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
-  font-size: 16px;
-  text-decoration: none;
-  color: var(--muted);
-  backdrop-filter: blur(8px);
-}
-.nav-social-btn:hover {
-  border-color: var(--p);
-  background: rgba(168,85,247,0.12);
-  color: var(--p3);
-  transform: translateX(-3px);
-}
-
-/* ─── HERO ─── */
-.hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 0;
-  padding: 100px 56px 60px 80px;
-  position: relative;
-  z-index: 1;
-}
-
-/* LEFT */
-.hero-left {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  animation: heroFadeIn 0.9s ease both;
-}
-
-@keyframes heroFadeIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: none; }
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(168,85,247,0.08);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
-  padding: 7px 16px;
-  border-radius: 100px;
-  width: fit-content;
-  margin-bottom: 32px;
-  letter-spacing: 0.3px;
-}
-
-.live-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  animation: livePulse 1.8s ease-in-out infinite;
-}
-
-@keyframes livePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
-  50%       { box-shadow: 0 0 0 5px rgba(34,197,94,0); }
-}
-
-.hero-title {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(52px, 7.5vw, 96px);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -2px;
-  margin-bottom: 6px;
-  color: #fff;
-}
-
-.hero-title-accent {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(52px, 7.5vw, 96px);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -2px;
-  color: var(--p);
-  margin-bottom: 32px;
-  display: block;
-  text-shadow: 0 0 60px rgba(168,85,247,0.5);
-}
-
-.hero-desc {
-  font-size: 16px;
-  font-weight: 300;
-  color: var(--muted);
-  max-width: 440px;
-  line-height: 1.75;
-  margin-bottom: 44px;
-}
-
-.hero-btns {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.btn-main {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: var(--p2);
-  color: #fff;
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 13px 28px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 0 0 rgba(124,58,237,0);
-}
-.btn-main:hover {
-  background: var(--p);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(124,58,237,0.45);
-}
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: transparent;
-  color: rgba(255,255,255,0.7);
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 12px 28px;
-  border-radius: 10px;
-  border: 1px solid var(--border2);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-.btn-outline:hover {
-  border-color: var(--p3);
-  color: var(--p3);
-  background: rgba(168,85,247,0.07);
-  transform: translateY(-2px);
-}
-
-.btn-icon { font-size: 16px; }
-
-/* RIGHT — CARD PANEL */
-.hero-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-left: 48px;
-  animation: cardSlideIn 0.9s 0.2s ease both;
-}
-
-@keyframes cardSlideIn {
-  from { opacity: 0; transform: translateY(24px) scale(0.97); }
-  to   { opacity: 1; transform: none; }
-}
-
-.info-panel {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 28px;
-  width: 100%;
-  max-width: 400px;
-  backdrop-filter: blur(20px);
-  position: relative;
-  overflow: hidden;
-}
-
-.info-panel::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168,85,247,0.5), transparent);
-}
-
-.panel-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 22px;
-}
-
-.panel-icon {
-  width: 44px; height: 44px;
-  background: rgba(168,85,247,0.15);
-  border: 1px solid var(--border2);
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.panel-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-}
-.panel-subtitle {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-/* PANEL ITEMS */
-.panel-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(168,85,247,0.04);
-  margin-bottom: 10px;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s;
-  text-decoration: none;
-  color: inherit;
-  position: relative;
-}
-.panel-item:last-child { margin-bottom: 0; }
-.panel-item:hover {
-  border-color: var(--p);
-  background: rgba(168,85,247,0.1);
-  transform: translateX(4px);
-}
-
-.pi-icon {
-  width: 40px; height: 40px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-
-.pi-yt  { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.25); }
-.pi-tt  { background: rgba(0,210,200,0.1);  border: 1px solid rgba(0,210,200,0.2); }
-.pi-tw  { background: rgba(145,70,255,0.15); border: 1px solid rgba(145,70,255,0.3); }
-.pi-dc  { background: rgba(88,101,242,0.15); border: 1px solid rgba(88,101,242,0.3); }
-.pi-pc  { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); }
-
-.pi-info { flex: 1; min-width: 0; }
-.pi-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pi-desc {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-  line-height: 1.4;
-}
-
-.pi-tags { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
-.pi-tag {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 100px;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-}
-.tag-p  { background: rgba(168,85,247,0.15); color: var(--p3); border: 1px solid rgba(168,85,247,0.25); }
-.tag-g  { background: rgba(52,211,153,0.12); color: #6ee7b7;  border: 1px solid rgba(52,211,153,0.2); }
-.tag-b  { background: rgba(96,165,250,0.12); color: #93c5fd;  border: 1px solid rgba(96,165,250,0.2); }
-.tag-r  { background: rgba(239,68,68,0.12);  color: #fca5a5;  border: 1px solid rgba(239,68,68,0.2); }
-.tag-c  { background: rgba(0,210,200,0.1);   color: #5eead4;  border: 1px solid rgba(0,210,200,0.2); }
-
-.pi-arrow {
-  color: var(--muted);
-  font-size: 16px;
-  transition: color 0.2s, transform 0.2s;
-  flex-shrink: 0;
-}
-.panel-item:hover .pi-arrow {
-  color: var(--p3);
-  transform: translateX(3px);
-}
-
-/* PANEL FOOTER */
-.panel-footer {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.pf-stat { text-align: center; }
-.pf-num {
-  font-family: 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--p3);
-}
-.pf-lbl {
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 2px;
-}
-.pf-join {
-  background: rgba(168,85,247,0.15);
-  border: 1px solid var(--border2);
-  color: var(--p3);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 8px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: 'Outfit', sans-serif;
-  transition: all 0.2s;
-  text-decoration: none;
-  display: inline-block;
-}
-.pf-join:hover {
-  background: var(--p2);
-  color: #fff;
-  border-color: var(--p2);
-}
-
-/* ─── LOGO CENTER (hero) ─── */
-.hero-logo-wrap {
-  display: none;
-}
-
-/* ─── BOTTOM STATS BAR ─── */
-.stats-bar {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--border);
-  padding: 28px 80px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.stats-bar::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 80px; right: 80px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), transparent);
-}
-
-.sbar-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.sbar-num {
-  font-family: 'Syne', sans-serif;
-  font-size: 32px;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1;
-}
-.sbar-info { display: flex; flex-direction: column; gap: 1px; }
-.sbar-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--p3);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-.sbar-sub { font-size: 12px; color: var(--muted); }
-.sbar-divider {
-  width: 1px; height: 40px;
-  background: var(--border);
-}
-
-/* ─── SCROLL HINT ─── */
-.scroll-hint {
-  position: absolute;
-  bottom: 32px;
-  left: 80px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 1px;
-  animation: scrollBounce 2s ease-in-out infinite;
-  z-index: 1;
-}
-@keyframes scrollBounce {
-  0%,100% { transform: translateY(0); opacity: 0.6; }
-  50%      { transform: translateY(6px); opacity: 1; }
-}
-.scroll-hint::before {
-  content: '';
-  width: 1px; height: 30px;
-  background: linear-gradient(to bottom, transparent, var(--muted));
-}
-
-/* ─── FOOTER ─── */
-footer {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--border);
-  padding: 22px 80px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.foot-logo {
-  font-family: 'Syne', sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: var(--p);
-}
-.foot-copy { font-size: 12px; color: var(--muted); }
-.foot-links { display: flex; gap: 20px; }
-.foot-links a {
-  font-size: 12px; color: var(--muted);
-  text-decoration: none; transition: color 0.2s;
-}
-.foot-links a:hover { color: var(--p3); }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 860px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 100px 20px 60px;
-    gap: 40px;
-  }
-  .hero-right {
-    padding-left: 0;
-    justify-content: center;
-  }
-  .nav-socials { display: none; }
-  nav { padding: 16px 20px; }
-  .stats-bar { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
-  .sbar-divider { display: none; }
-  footer { padding: 20px 20px; }
-  .scroll-hint { display: none; }
-  .stats-bar::before { left: 20px; right: 20px; }
-  .info-panel { max-width: 100%; }
-}
-
-@media (max-width: 600px) {
-  .nav-inner { gap: 20px; }
-  .nav-links { gap: 16px; }
-  .nav-links li:nth-child(3),
-  .nav-links li:nth-child(4) { display: none; }
-
-  .hero-title {
-    font-size: 38px;
-    letter-spacing: -1px;
-  }
-  .hero-title-accent {
-    font-size: 38px;
-    letter-spacing: -1px;
-    margin-bottom: 20px;
-  }
-  .hero-badge { font-size: 12px; margin-bottom: 22px; }
-  .hero-desc { font-size: 14px; margin-bottom: 30px; }
-  .hero-btns { flex-direction: column; gap: 10px; }
-  .btn-main, .btn-outline { width: 100%; justify-content: center; }
-
-  .panel-header { padding-bottom: 16px; margin-bottom: 16px; }
-  .panel-item { padding: 12px; }
-  .pi-name { font-size: 13px; }
-  .pi-desc { font-size: 11px; }
-
-  .panel-footer { flex-wrap: wrap; gap: 12px; justify-content: center; }
-  .pf-join { width: 100%; text-align: center; }
-
-  .sbar-item { width: 100%; }
-  .sbar-num { font-size: 24px; }
-
-  .foot-links { gap: 12px; flex-wrap: wrap; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Preseturi grafice FiveM create pentru un look mai cinematic, realist și curat.">
+  <title>BEAST GRAPHICS — FiveM Presets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#080b10; --surface:#0e131b; --surface2:#121a24; --line:rgba(255,255,255,.085);
+      --text:#f4f7fb; --muted:#8d9aaa; --accent:#19d7c2; --accent2:#0da997;
+      --blue:#76a9ff; --radius:18px; --max:1180px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 4%,rgba(25,215,194,.10),transparent 35%),radial-gradient(ellipse at 5% 40%,rgba(69,117,185,.08),transparent 32%)}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,transparent,var(--accent),#5594ff,transparent)}
+    header{position:sticky;top:0;z-index:20;background:rgba(8,11,16,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font:700 17px "Space Grotesk",sans-serif;letter-spacing:1.6px}
+    .brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),#087b78);color:#061312;font-weight:800;box-shadow:0 0 24px rgba(25,215,194,.16)}
+    .brand span:last-child em{font-style:normal;color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:30px;color:#aab5c2;font-size:13px;font-weight:600}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta,.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:10px;padding:12px 17px;background:var(--accent);color:#041311;font-size:13px;font-weight:800;transition:.2s}
+    .nav-cta:hover,.primary:hover{background:#5ce8d8;transform:translateY(-2px);box-shadow:0 9px 28px rgba(25,215,194,.18)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:9px 11px}
+    .hero{padding:92px 0 76px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(25,215,194,.22);background:rgba(25,215,194,.06);color:#8cece1;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif}
+    h1{font-size:clamp(44px,6.1vw,76px);line-height:.99;letter-spacing:-3px;margin:25px 0 20px;max-width:680px}
+    h1 span{color:var(--accent)}
+    .hero-copy{max-width:540px;color:#9aa7b6;font-size:16px;line-height:1.8}
+    .hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border:1px solid var(--line);border-radius:10px;color:#dce4ec;font-size:13px;font-weight:700;transition:.2s}
+    .secondary:hover{border-color:rgba(25,215,194,.45);color:var(--accent);transform:translateY(-2px)}
+    .hero-note{margin-top:24px;color:#687789;font-size:11px;letter-spacing:.3px}
+    .preview{position:relative;min-height:390px;border:1px solid rgba(255,255,255,.10);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#17232b,#0d151c 55%,#101d27);box-shadow:0 30px 90px rgba(0,0,0,.36)}
+    .preview:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 25%,rgba(25,215,194,.12),transparent 70%),radial-gradient(ellipse at 65% 45%,rgba(25,215,194,.16),transparent 45%)}
+    .preview-grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(130deg,black,transparent 80%)}
+    .preview-content{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;color:#a8b7c3;font-size:10px;letter-spacing:1.5px;font-weight:700}
+    .preview-tag{border:1px solid rgba(25,215,194,.3);color:var(--accent);background:rgba(25,215,194,.08);padding:7px 10px;border-radius:7px}
+    .preview-center{padding:10px 0 0 8px}
+    .preview-center small{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:4px}
+    .preview-center strong{display:block;font:700 clamp(38px,5vw,62px)/.98 "Space Grotesk",sans-serif;letter-spacing:-2px;margin-top:13px}
+    .preview-center strong span{color:var(--accent)}
+    .preview-bottom{display:flex;justify-content:space-between;align-items:end;gap:12px}
+    .preview-bottom p{color:#9aaab6;font-size:12px;line-height:1.6}
+    .preview-stamp{font:700 11px "Space Grotesk",sans-serif;color:#d9e7e8;border:1px solid rgba(255,255,255,.18);padding:10px 12px;border-radius:8px;white-space:nowrap}
+    .section{padding:72px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+    .kicker{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+    h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px}
+    .section-desc{color:var(--muted);font-size:13px;line-height:1.7;max-width:410px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:#0d1219;color:#9eabb9;padding:9px 13px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+    .filter.active,.filter:hover{background:rgba(25,215,194,.1);border-color:rgba(25,215,194,.4);color:var(--accent)}
+    .search{background:#0d1219;border:1px solid var(--line);border-radius:9px;padding:10px 13px;color:white;outline:none;width:220px;font-size:12px}
+    .search:focus{border-color:rgba(25,215,194,.5)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .preset-card{background:linear-gradient(160deg,#111923,#0c1118);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;min-width:0}
+    .preset-card:hover{transform:translateY(-5px);border-color:rgba(25,215,194,.35);box-shadow:0 18px 45px rgba(0,0,0,.24)}
+    .thumb{height:178px;position:relative;overflow:hidden;background:linear-gradient(135deg,#20353b,#111d25 60%,#1d2931)}
+    .thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(25,215,194,.18),transparent 65%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px)}
+    .thumb:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-25px;top:-75px;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
+    .thumb-label{position:absolute;left:17px;top:16px;z-index:1;background:rgba(5,10,14,.62);border:1px solid rgba(255,255,255,.13);padding:6px 9px;border-radius:6px;color:#c5d2dc;font-size:9px;font-weight:800;letter-spacing:1.3px}
+    .thumb-title{position:absolute;z-index:1;left:18px;bottom:18px;font:700 27px "Space Grotesk",sans-serif;letter-spacing:-1px}
+    .thumb-title span{color:var(--accent)}
+    .card-body{padding:19px}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .card-top h3{font-size:17px;letter-spacing:-.3px}
+    .status{font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#f1c77d;background:rgba(241,199,125,.09);border:1px solid rgba(241,199,125,.2);padding:6px 8px;border-radius:6px}
+    .card-body p{color:#8f9dad;font-size:12px;line-height:1.7;margin:11px 0 16px;min-height:41px}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}
+    .chip{font-size:9px;color:#a9bac5;background:#18232c;border:1px solid rgba(255,255,255,.06);padding:5px 8px;border-radius:5px}
+    .card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+    .card-bottom small{color:#718091;font-size:10px}
+    .text-link{color:var(--accent);font-size:11px;font-weight:800}
+    .text-link:hover{color:#8ff4e8}
+    .empty{display:none;color:var(--muted);padding:35px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(14,19,27,.7)}
+    .feature-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:10px;background:rgba(25,215,194,.1);color:var(--accent);font-size:17px;margin-bottom:17px}
+    .feature h3{font-size:15px;margin-bottom:8px}
+    .feature p{font-size:12px;color:var(--muted);line-height:1.7}
+    .cta{margin:38px 0 78px;padding:35px;border-radius:18px;border:1px solid rgba(25,215,194,.2);background:linear-gradient(110deg,rgba(25,215,194,.10),rgba(17,26,36,.9) 60%);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .cta h2{font-size:27px;margin-bottom:8px}
+    .cta p{color:#9aa8b7;font-size:12px;line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:#718091;font-size:11px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .foot strong{font:700 13px "Space Grotesk",sans-serif;letter-spacing:1.4px;color:#dce7ed}
+    .foot strong span{color:var(--accent)}
+    .foot-links{display:flex;gap:18px}.foot-links a:hover{color:var(--accent)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding-top:68px}.preview{min-height:330px}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:66px}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 20px;background:#0b1017;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}.nav-links.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}.hero{padding:58px 0 48px}h1{font-size:47px;letter-spacing:-2px}.hero-copy{font-size:14px}.preview{min-height:300px}.preview-content{padding:20px}.preview-center strong{font-size:43px}.section{padding:52px 0}.section-head{display:block}.section-desc{margin-top:12px}.grid,.features{grid-template-columns:1fr}.toolbar{align-items:stretch}.search{width:100%}.cta{align-items:flex-start;flex-direction:column;padding:25px}.foot{flex-direction:column;align-items:flex-start}.foot-links{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-
-<canvas id="bg-canvas"></canvas>
-<div class="bg-glow"></div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">BEAST <em>HUB</em></a>
-    <ul class="nav-links">
-      <li><a href="#" class="active">Home</a></li>
-      <li><a href="#setup">Setup</a></li>
-      <li><a href="#canale">Canale</a></li>
-      <li><a href="#discord">Comunitate</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- SIDE SOCIALS -->
-<div class="nav-socials">
-  <a class="nav-social-btn" href="https://www.youtube.com/@BEAST17XY" target="_blank" rel="noopener" title="YouTube">▶</a>
-  <a class="nav-social-btn" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener" title="Discord">💬</a>
-  <a class="nav-social-btn" href="https://www.tiktok.com/@beast17xy" target="_blank" rel="noopener" title="TikTok">🎵</a>
-</div>
-
-<!-- HERO -->
-<section class="hero" id="home">
-
-  <!-- LEFT -->
-  <div class="hero-left">
-    <div class="hero-badge">
-      <span class="live-dot"></span>
-      Comunitate activă de gaming
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home"><span class="brand-mark">B</span><span>BEAST <em>GRAPHICS</em></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Acasă</a><a href="#presets">Preseturi</a><a href="#avantaje">De ce BEAST</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Intră pe Discord ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Deschide meniul">☰</button>
     </div>
+  </header>
 
-    <h1 class="hero-title">Comunitatea</h1>
-    <span class="hero-title-accent">BEAST HUB</span>
-
-    <p class="hero-desc">
-      Setup complet, canale de gaming și o comunitate dedicată. Totul într-un singur loc — bine ai venit în hub.
-    </p>
-
-    <div class="hero-btns">
-      <a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener" class="btn-main">
-        <span class="btn-icon">⚡</span>
-        Intră pe Discord
-      </a>
-      <a href="#canale" class="btn-outline">
-        <span class="btn-icon">▶</span>
-        Explorează
-      </a>
-    </div>
-  </div>
-
-  <!-- RIGHT PANEL -->
-  <div class="hero-right" id="canale">
-    <div class="info-panel">
-
-      <div class="panel-header">
-        <div class="panel-icon">🎮</div>
-        <div>
-          <div class="panel-title">BEAST HUB</div>
-          <div class="panel-subtitle">Canale & Comunitate</div>
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><i></i> FiveM visual presets</div>
+        <h1>Schimbă felul în care <span>vezi FiveM.</span></h1>
+        <p class="hero-copy">Preseturi grafice construite pentru un look mai realist, culori echilibrate și o imagine care iese în evidență. Alege stilul potrivit pentru jocul tău.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#presets">Explorează preseturi <span>→</span></a>
+          <a class="secondary" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Comunitatea Discord ↗</a>
+        </div>
+        <p class="hero-note">CREATE YOUR LOOK · BEAST GRAPHICS</p>
+      </div>
+      <div class="preview" aria-label="Previzualizare grafică BEAST GRAPHICS">
+        <div class="preview-grid"></div>
+        <div class="preview-content">
+          <div class="preview-top"><span>BEAST GRAPHICS / VISUAL LAB</span><span class="preview-tag">FIVEM PRESETS</span></div>
+          <div class="preview-center"><small>YOUR GAME. YOUR STYLE.</small><strong>SEE IT<br><span>DIFFERENT.</span></strong></div>
+          <div class="preview-bottom"><p>Realistic tones.<br>Clean details. Better atmosphere.</p><span class="preview-stamp">EST. 2026</span></div>
         </div>
       </div>
+    </section>
 
-      <!-- ITEMS -->
-      <a href="#setup" class="panel-item" id="setup">
-        <div class="pi-icon pi-pc">💻</div>
-        <div class="pi-info">
-          <div class="pi-name">Laptop Setup</div>
-          <div class="pi-desc">HP Victus 15 · RTX 3050 · i5-12450H · 16GB RAM</div>
-          <div class="pi-tags">
-            <span class="pi-tag tag-p">Gaming</span>
-            <span class="pi-tag tag-g">512GB SSD</span>
-          </div>
-        </div>
-        <span class="pi-arrow">›</span>
-      </a>
-
-      <a href="https://www.youtube.com/@BEAST17XY" target="_blank" rel="noopener" class="panel-item">
-        <div class="pi-icon pi-yt">▶</div>
-        <div class="pi-info">
-          <div class="pi-name">BEAST HUB — YouTube</div>
-          <div class="pi-desc">Gameplay, reviews, tier lists. Săptămânal.</div>
-          <div class="pi-tags">
-            <span class="pi-tag tag-r">YouTube</span>
-            <span class="pi-tag tag-g">Activ</span>
-          </div>
-        </div>
-        <span class="pi-arrow">›</span>
-      </a>
-
-      <a href="https://www.tiktok.com/@beast17xy" target="_blank" rel="noopener" class="panel-item">
-        <div class="pi-icon pi-tt">♪</div>
-        <div class="pi-info">
-          <div class="pi-name">@beast17xy — TikTok</div>
-          <div class="pi-desc">Clipuri scurte, momente epice și tips.</div>
-          <div class="pi-tags">
-            <span class="pi-tag tag-c">TikTok</span>
-            <span class="pi-tag tag-b">Daily</span>
-          </div>
-        </div>
-        <span class="pi-arrow">›</span>
-      </a>
-
-      <a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener" class="panel-item" id="discord">
-        <div class="pi-icon pi-dc">💬</div>
-        <div class="pi-info">
-          <div class="pi-name">Discord Server</div>
-          <div class="pi-desc">Preset uri FiveM & RageMP.</div>
-          <div class="pi-tags">
-            <span class="pi-tag tag-p">Discord</span>
-            <span class="pi-tag tag-g">Free Join</span>
-          </div>
-        </div>
-        <span class="pi-arrow">›</span>
-      </a>
-
-      <div class="panel-footer">
-        <div class="pf-stat">
-          <div class="pf-num">—</div>
-          <div class="pf-lbl">Membri</div>
-        </div>
-        <div class="pf-stat">
-          <div class="pf-num">—</div>
-          <div class="pf-lbl">Online</div>
-        </div>
-        <div class="pf-stat">
-          <div class="pf-num">24/7</div>
-          <div class="pf-lbl">Activ</div>
-        </div>
-        <a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener" class="pf-join">Join →</a>
+    <section class="section wrap" id="presets">
+      <div class="section-head">
+        <div><div class="kicker">Catalog</div><h2>Preseturi grafice</h2></div>
+        <p class="section-desc">Descoperă stilurile BEAST GRAPHICS. Catalogul este pregătit pentru a adăuga capturi din joc, detalii și linkuri de descărcare.</p>
       </div>
+      <div class="toolbar">
+        <div class="filters" aria-label="Filtre preseturi">
+          <button class="filter active" data-filter="all">Toate</button>
+          <button class="filter" data-filter="realistic">Realistic</button>
+          <button class="filter" data-filter="performance">Performance</button>
+          <button class="filter" data-filter="cinematic">Cinematic</button>
+        </div>
+        <input class="search" id="searchInput" type="search" placeholder="Caută un preset..." aria-label="Caută un preset">
+      </div>
+      <div class="grid" id="presetGrid">
+        <article class="preset-card" data-category="realistic" data-name="beast graphics realistic clean">
+          <div class="thumb"><span class="thumb-label">01 / REALISTIC</span><div class="thumb-title">BEAST <span>REALISTIC</span></div></div>
+          <div class="card-body">
+            <div class="card-top"><h3>Realistic Clean</h3><span class="status">În pregătire</span></div>
+            <p>Un aspect natural și curat, cu tonuri echilibrate și o atmosferă realistă pentru sesiunile FiveM.</p>
+            <div class="chips"><span class="chip">Natural colors</span><span class="chip">Clean look</span><span class="chip">ReShade</span></div>
+            <div class="card-bottom"><small>BEAST GRAPHICS · #01</small><a class="text-link" href="#contact">Solicită detalii ↗</a></div>
+          </div>
+        </article>
+        <article class="preset-card" data-category="performance" data-name="beast graphics performance fps">
+          <div class="thumb" style="background:linear-gradient(135deg,#1b3037,#101820 60%,#172b31)"><span class="thumb-label">02 / PERFORMANCE</span><div class="thumb-title">BEAST <span>FPS</span></div></div>
+          <div class="card-body">
+            <div class="card-top"><h3>Performance</h3><span class="status">În pregătire</span></div>
+            <p>O configurație orientată spre claritate și un impact cât mai redus asupra performanței.</p>
+            <div class="chips"><span class="chip">Lightweight</span><span class="chip">Visibility</span><span class="chip">FiveM</span></div>
+            <div class="card-bottom"><small>BEAST GRAPHICS · #02</small><a class="text-link" href="#contact">Solicită detalii ↗</a></div>
+          </div>
+        </article>
+        <article class="preset-card" data-category="cinematic" data-name="beast graphics cinematic">
+          <div class="thumb" style="background:linear-gradient(135deg,#27323b,#141b27 60%,#2b2830)"><span class="thumb-label">03 / CINEMATIC</span><div class="thumb-title">BEAST <span>CINEMA</span></div></div>
+          <div class="card-body">
+            <div class="card-top"><h3>Cinematic</h3><span class="status">În pregătire</span></div>
+            <p>Un stil cu atmosferă mai dramatică, potrivit pentru capturi, clipuri și roleplay.</p>
+            <div class="chips"><span class="chip">Atmosphere</span><span class="chip">Deeper tones</span><span class="chip">ReShade</span></div>
+            <div class="card-bottom"><small>BEAST GRAPHICS · #03</small><a class="text-link" href="#contact">Solicită detalii ↗</a></div>
+          </div>
+        </article>
+        <div class="empty" id="emptyState">Nu am găsit preseturi pentru căutarea ta.</div>
+      </div>
+    </section>
 
-    </div>
-  </div>
+    <section class="section wrap" id="avantaje">
+      <div class="section-head"><div><div class="kicker">Built for FiveM</div><h2>Mai mult decât un filtru.</h2></div><p class="section-desc">Fiecare preset trebuie să aibă un scop clar: aspect, compatibilitate și o instalare ușor de urmărit.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">◈</div><h3>Stiluri diferite</h3><p>Alege între realism, performanță sau un look cinematic, în funcție de ce cauți.</p></article>
+        <article class="feature"><div class="feature-icon">⌘</div><h3>Instalare explicată</h3><p>Instrucțiuni clare pentru instalare și configurare, astfel încât să știi exact ce ai de făcut.</p></article>
+        <article class="feature"><div class="feature-icon">◎</div><h3>Creat pentru FiveM</h3><p>Preseturi gândite pentru experiența FiveM. Compatibilitatea și cerințele vor fi afișate la fiecare produs.</p></article>
+      </div>
+    </section>
 
-</section>
+    <section class="wrap cta" id="contact">
+      <div><div class="kicker">Stay connected</div><h2>Vrei să afli când apare următorul preset?</h2><p>Intră pe Discord pentru noutăți, suport și informații despre lansări.</p></div>
+      <a class="primary" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Intră pe Discord ↗</a>
+    </section>
+  </main>
 
-<div class="scroll-hint">scroll</div>
+  <footer><div class="wrap foot"><div><strong>BEAST <span>GRAPHICS</span></strong><p style="margin-top:7px">© 2026 BEAST GRAPHICS. Toate drepturile rezervate.</p></div><div class="foot-links"><a href="#home">Acasă</a><a href="#presets">Preseturi</a><a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Discord</a><a href="https://www.tiktok.com/@beast17xy" target="_blank" rel="noopener">TikTok</a></div></div></footer>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="sbar-item">
-    <div class="sbar-num">RTX<br>3050</div>
-    <div class="sbar-info">
-      <div class="sbar-label">GPU</div>
-      <div class="sbar-sub">Nvidia GeForce</div>
-    </div>
-  </div>
-  <div class="sbar-divider"></div>
-  <div class="sbar-item">
-    <div class="sbar-num">i5</div>
-    <div class="sbar-info">
-      <div class="sbar-label">CPU</div>
-      <div class="sbar-sub">Intel Core i5-12450H</div>
-    </div>
-  </div>
-  <div class="sbar-divider"></div>
-  <div class="sbar-item">
-    <div class="sbar-num">16</div>
-    <div class="sbar-info">
-      <div class="sbar-label">RAM GB</div>
-      <div class="sbar-sub">DDR4</div>
-    </div>
-  </div>
-  <div class="sbar-divider"></div>
-  <div class="sbar-item">
-    <div class="sbar-num">512</div>
-    <div class="sbar-info">
-      <div class="sbar-label">SSD GB</div>
-      <div class="sbar-sub">HP Victus 15.6"</div>
-    </div>
-  </div>
-  <div class="sbar-divider"></div>
-  <div class="sbar-item">
-    <div class="sbar-num">3</div>
-    <div class="sbar-info">
-      <div class="sbar-label">Canale</div>
-      <div class="sbar-sub">YT · TikTok · Discord</div>
-    </div>
-  </div>
-</div>
+  <script>
+    const filters = [...document.querySelectorAll(".filter")];
+    const cards = [...document.querySelectorAll(".preset-card")];
+    const search = document.getElementById("searchInput");
+    const empty = document.getElementById("emptyState");
+    let activeFilter = "all";
 
-<!-- FOOTER -->
-<footer>
-  <div>
-    <div class="foot-logo">BEAST HUB</div>
-    <div class="foot-copy">© 2026 Beast Hub — Toate drepturile rezervate</div>
-  </div>
-  <div class="foot-links">
-    <a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Discord</a>
-    <a href="https://www.youtube.com/@BEAST17XY" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://www.tiktok.com/@beast17xy" target="_blank" rel="noopener">TikTok</a>
-    <a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Contact</a>
-  </div>
-</footer>
-
-<!-- PARTICLES -->
-<script>
-(function() {
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [];
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-
-  function initParticles() {
-    particles = [];
-    const count = Math.floor((W * H) / 14000);
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.4 + 0.3,
-        vx: (Math.random() - 0.5) * 0.15,
-        vy: (Math.random() - 0.5) * 0.12,
-        alpha: Math.random() * 0.5 + 0.1,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.008 + 0.004,
-        color: Math.random() > 0.7 ? '#a855f7' : '#c084fc'
+    function updateCards() {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const categoryMatch = activeFilter === "all" || card.dataset.category === activeFilter;
+        const textMatch = (card.dataset.name + " " + card.innerText).toLowerCase().includes(term);
+        const show = categoryMatch && textMatch;
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
       });
+      empty.style.display = visible ? "none" : "block";
     }
-  }
 
-  let t = 0;
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    t += 0.016;
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) p.x = W;
-      if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H;
-      if (p.y > H) p.y = 0;
-      const a = p.alpha * (0.5 + 0.5 * Math.sin(t * p.speed * 60 + p.phase));
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color === '#a855f7' ? `rgba(168,85,247,${a})` : `rgba(192,132,252,${a})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
+    filters.forEach(button => button.addEventListener("click", () => {
+      filters.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      activeFilter = button.dataset.filter;
+      updateCards();
+    }));
+    search.addEventListener("input", updateCards);
 
-  resize();
-  initParticles();
-  draw();
-  window.addEventListener('resize', () => { resize(); initParticles(); });
-
-  document.querySelectorAll('.panel-item').forEach(item => {
-    item.addEventListener('mouseenter', function() {
-      this.style.transition = 'border-color 0.15s, background 0.15s, transform 0.15s';
-    });
-  });
-})();
-</script>
-
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+  </script>
 </body>
 </html>
