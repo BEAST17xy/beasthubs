@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -8,753 +7,438 @@
 <title>BEASTFX | FiveM Graphics</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 <style>
 :root{
   --bg:#050b10;
-  --panel:#09151e;
   --cyan:#22d3ee;
   --text:#f4f8fb;
   --muted:#9aaab6;
-  --line:rgba(34,211,238,.2);
+  --line:rgba(34,211,238,.22);
+  --glass:linear-gradient(160deg,rgba(20,44,58,.72),rgba(8,20,29,.82));
+  --glow:0 0 34px rgba(34,211,238,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'DM Sans',sans-serif;
-  color:var(--text);
-  background:var(--bg);
-  overflow-x:hidden;
-}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;line-height:1.5}
 body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
+  content:"";position:fixed;inset:0;z-index:-1;
   background:
-  radial-gradient(ellipse at 5% 25%,#00cce522,transparent 32%),
-  radial-gradient(ellipse at 95% 75%,#00cce51c,transparent 30%),
-  linear-gradient(180deg,#061018,#03070b);
+   radial-gradient(ellipse 60% 45% at 8% 12%,rgba(34,211,238,.17),transparent 70%),
+   radial-gradient(ellipse 55% 45% at 95% 60%,rgba(34,211,238,.13),transparent 70%),
+   linear-gradient(180deg,#071722,#040a10 70%);
 }
 a{text-decoration:none;color:inherit}
-.wrap{width:min(1380px,calc(100% - 64px));margin:auto}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.cyan{color:var(--cyan)}
 
-/* NAVBAR */
-header{
-  height:82px;
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#03090ee8;
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
-}
+/* NAVBAR - floating glass pill */
+header{position:sticky;top:14px;z-index:30;padding:0 24px}
 .nav{
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
+  max-width:1280px;margin:auto;height:68px;padding:0 14px 0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:linear-gradient(160deg,rgba(24,52,68,.8),rgba(9,22,31,.88));
+  border:1px solid var(--line);border-radius:40px;
+  backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.45),var(--glow);
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
+.brand{display:flex;align-items:center;gap:11px}
+.crown{color:var(--cyan);font-size:26px;filter:drop-shadow(0 0 10px rgba(34,211,238,.6))}
+.brand-name{font:700 25px 'Space Grotesk';letter-spacing:-1px}
+.brand-name span{color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.55)}
+.links{display:flex;gap:6px;align-items:center}
+.links a{
+  display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:30px;
+  font-size:14px;font-weight:600;color:#c4d0d8;border:1px solid transparent;transition:.2s;
 }
-.crown{
-  color:var(--cyan);
-  font-size:35px;
-  filter:drop-shadow(0 0 10px #22d3ee77);
-}
-.brand-name{
-  font:800 25px 'Space Grotesk';
-  letter-spacing:-1.2px;
-}
-.brand-name span{color:var(--cyan)}
-.links{
-  display:flex;
-  gap:35px;
-  align-items:center;
-  font-size:14px;
-  font-weight:700;
-  color:#bdc9d1;
-}
+.links a i{font-size:14px;opacity:.85}
 .links a:hover{color:var(--cyan)}
+.links a.active{
+  color:var(--cyan);background:rgba(34,211,238,.1);border-color:var(--cyan);
+  box-shadow:inset 0 0 14px rgba(34,211,238,.15),0 0 18px rgba(34,211,238,.2);
+}
 .discord{
-  padding:13px 22px;
-  background:var(--cyan);
-  color:#001017;
-  border-radius:30px;
-  font-size:13px;
-  font-weight:800;
-  box-shadow:0 0 24px #22d3ee45;
-  transition:.2s;
+  display:flex;align-items:center;gap:9px;padding:12px 22px;border-radius:30px;
+  background:var(--cyan);color:#001017;font-size:13px;font-weight:800;
+  box-shadow:0 0 24px rgba(34,211,238,.4);transition:.2s;
 }
-.discord:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 0 30px #22d3ee88}
-.menu{
-  display:none;
-  color:white;
-  background:none;
-  border:1px solid var(--line);
-  padding:10px;
-  border-radius:8px;
-}
+.discord:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(34,211,238,.7)}
+.menu{display:none;color:white;background:none;border:1px solid var(--line);padding:10px 13px;border-radius:50%;cursor:pointer}
 
 /* HERO */
-.hero{
-  min-height:420px;
-  padding:48px 0 35px;
-  display:grid;
-  grid-template-columns:.94fr 1.06fr;
-  gap:38px;
-  align-items:center;
-}
+.hero{padding:64px 0 40px;text-align:center}
 .pill{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:9px 14px;
-  background:#111d25;
-  border:1px solid #ffffff15;
-  border-radius:30px;
-  color:#d4e0e7;
-  font-size:12px;
+  display:inline-flex;align-items:center;gap:10px;padding:9px 16px;
+  background:rgba(17,29,37,.8);border:1px solid rgba(255,255,255,.1);border-radius:30px;
+  color:#d4e0e7;font-size:12px;
 }
-.dot{
-  width:9px;height:9px;
-  background:#39e887;
-  border-radius:50%;
-  box-shadow:0 0 12px #39e887;
-}
+.dot{width:9px;height:9px;background:#39e887;border-radius:50%;box-shadow:0 0 12px #39e887}
 .hero h1{
-  font:700 clamp(42px,5vw,68px)/.98 'Space Grotesk';
-  letter-spacing:-2.7px;
-  margin:22px 0 16px;
+  font:700 clamp(42px,6vw,76px)/1 'Space Grotesk';letter-spacing:-2.5px;margin:24px 0 16px;
 }
-.cyan{color:var(--cyan)}
-.hero p{
-  color:#b0bec8;
-  font-size:18px;
-  line-height:1.5;
-  max-width:510px;
-}
-.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px}
+.hero h1 .cyan{text-shadow:0 0 36px rgba(34,211,238,.55)}
+.hero p{color:#b0bec8;font-size:18px;max-width:540px;margin:0 auto}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:28px}
 .btn{
-  display:inline-flex;
-  align-items:center;
-  gap:11px;
-  padding:14px 22px;
-  border-radius:30px;
-  background:var(--cyan);
-  color:#001017;
-  font-size:14px;
-  font-weight:800;
-  transition:.2s;
+  display:inline-flex;align-items:center;gap:11px;padding:14px 26px;border-radius:30px;
+  background:var(--cyan);color:#001017;font-size:14px;font-weight:800;transition:.2s;
+  box-shadow:0 0 24px rgba(34,211,238,.35);
 }
-.btn.outline{
-  background:transparent;
-  color:white;
-  border:1px solid var(--cyan);
+.btn.outline{background:rgba(34,211,238,.06);color:white;border:1px solid var(--cyan);box-shadow:inset 0 0 14px rgba(34,211,238,.12)}
+
+/* GLASS PANEL (shared) */
+.panel{
+  background:var(--glass);border:1px solid var(--line);border-radius:30px;
+  backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.4),var(--glow);overflow:hidden;
 }
+.panel-head{
+  display:flex;align-items:center;gap:18px;padding:26px 34px;
+  background:linear-gradient(100deg,rgba(34,211,238,.14),rgba(34,211,238,.03));
+  border-bottom:1px solid var(--line);
+}
+.panel-head>i{font-size:28px;color:var(--cyan);filter:drop-shadow(0 0 10px rgba(34,211,238,.7))}
+.panel-head h2{font:700 25px 'Space Grotesk';letter-spacing:-.4px}
+.panel-head p{color:var(--muted);font-size:14px}
+.panel-body{padding:34px}
+section.block{margin:0 auto 44px}
+
+/* HERO ART */
 .hero-art{
-  height:345px;
-  position:relative;
-  overflow:hidden;
-  border:2px solid #22d3eea8;
-  border-radius:8px 22px 8px 22px;
-  transform:skewX(-3deg);
-  box-shadow:0 0 35px #00cce833;
-  background:
-  linear-gradient(90deg,#02090c22,#02090c55),
-  url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1500&q=85') center/cover;
+  margin-top:48px;height:320px;position:relative;border-radius:30px;overflow:hidden;
+  border:1px solid rgba(34,211,238,.5);box-shadow:0 0 60px rgba(34,211,238,.22),0 20px 60px rgba(0,0,0,.5);
+  background:linear-gradient(90deg,rgba(2,9,12,.35),rgba(2,9,12,.6)),
+   url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1500&q=85') center/cover;
+  display:grid;place-content:center;text-shadow:0 4px 20px #000;
 }
-.hero-art:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-  linear-gradient(90deg,#02090c22,#02090c66),
-  url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85') right bottom/62% auto no-repeat;
-  mix-blend-mode:screen;
-  opacity:.75;
+.hero-art b{font:700 italic clamp(40px,6vw,76px) 'Space Grotesk';letter-spacing:-3px}
+.hero-art b span{color:var(--cyan);text-shadow:0 0 28px rgba(34,211,238,.8)}
+.hero-art small{margin-top:10px;letter-spacing:5px;font-size:11px;font-weight:700}
+
+/* STEPPER */
+.stepper{display:flex;align-items:flex-start;margin-bottom:6px}
+.step{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--muted);min-width:92px;text-align:center}
+.step b{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(34,211,238,.08);border:1px solid var(--line);font:700 17px 'Space Grotesk';color:#b9c8d1;
 }
-.art-logo{
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-content:center;
-  text-align:center;
-  text-shadow:0 4px 20px #000;
+.step.on{color:var(--cyan);font-weight:700}
+.step.on b{background:var(--cyan);color:#001017;border-color:var(--cyan);box-shadow:0 0 22px rgba(34,211,238,.7)}
+.step-line{flex:1;height:1px;background:var(--line);margin-top:23px}
+
+/* PRESET TOOLBAR */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:30px 0 28px}
+.toolbar h3{display:flex;align-items:center;gap:14px;font:600 16px 'DM Sans'}
+.toolbar h3 i{color:var(--cyan)}
+.toggle{
+  display:flex;gap:4px;padding:6px;border-radius:40px;
+  background:rgba(8,20,29,.7);border:1px solid var(--line);
 }
-.art-logo b{
-  font:800 italic clamp(40px,5vw,70px) 'Space Grotesk';
-  letter-spacing:-3px;
+.toggle button{
+  font:700 14px 'DM Sans';color:#b9c8d1;background:none;border:0;cursor:pointer;
+  padding:11px 22px;border-radius:30px;transition:.2s;
 }
-.art-logo b span{
-  color:var(--cyan);
-  text-shadow:0 0 20px #00d9ff99;
-}
-.art-logo small{
-  margin-top:14px;
-  color:white;
-  letter-spacing:5px;
-  font-size:10px;
-  font-weight:800;
+.toggle button:hover{color:var(--cyan)}
+.toggle button.on{
+  background:var(--cyan);color:#001017;box-shadow:0 0 22px rgba(34,211,238,.55);
 }
 
-/* SECTION TITLES */
-.section-title{text-align:center;margin:0 auto 28px}
-.eyebrow{
-  color:var(--cyan);
-  font-size:12px;
-  letter-spacing:5px;
-  font-weight:800;
-}
-.section-title h2{
-  font:700 34px 'Space Grotesk';
-  margin:8px 0;
-}
-.section-title p{color:var(--muted);font-size:15px}
-
-/* PRESETS */
-.catalog{padding:10px 0 70px}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{
-  background:linear-gradient(145deg,#0b1720,#070e14);
-  border:1px solid #ffffff18;
-  border-radius:15px;
-  overflow:hidden;
-  transition:.25s;
-  box-shadow:0 15px 40px #0005;
+  background:linear-gradient(160deg,rgba(26,52,68,.7),rgba(9,20,29,.9));
+  border:1px solid rgba(34,211,238,.18);border-radius:26px;overflow:hidden;transition:.25s;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
 }
-.card:hover{
-  transform:translateY(-6px);
-  border-color:#22d3ee88;
-  box-shadow:0 18px 45px #00d9ff1c;
-}
-.photo{
-  height:190px;
-  position:relative;
-  background-size:cover;
-  background-position:center;
-}
-.photo:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(0deg,#071018,transparent 70%);
-}
-.photo.one{
-  background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85');
-}
-.photo.two{
-  background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85');
-}
-.photo.three{
-  background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85');
-}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 0 38px rgba(34,211,238,.3),0 18px 45px rgba(0,0,0,.4)}
+.card[hidden]{display:none}
+.photo{height:190px;position:relative;background-size:cover;background-position:center}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a1821,transparent 75%)}
+.photo.one{background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85')}
+.photo.two{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85')}
+.photo.three{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85')}
 .tag{
-  position:absolute;
-  z-index:2;
-  top:14px;left:15px;
-  border:1px solid #22d3ee88;
-  border-radius:20px;
-  padding:7px 12px;
-  background:#04131ddd;
-  color:var(--cyan);
-  font-size:11px;
-  font-weight:800;
+  position:absolute;z-index:2;top:16px;left:16px;border:1px solid var(--cyan);border-radius:20px;
+  padding:7px 13px;background:rgba(4,19,29,.85);color:var(--cyan);font-size:11px;font-weight:800;
+  box-shadow:0 0 14px rgba(34,211,238,.3);
 }
-.card-content{padding:16px 17px 18px}
-.card h3{
-  font:800 21px 'Space Grotesk';
-  text-transform:uppercase;
-}
-.card p{
-  color:#aab8c2;
-  font-size:13px;
-  line-height:1.5;
-  margin:6px 0 13px;
-}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-.chip{
-  font-size:10px;
-  color:#c3d0d8;
-  background:#111f28;
-  border-radius:20px;
-  padding:6px 9px;
-}
-.price-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:8px 0 14px;
-}
-.price{
-  font:700 22px 'Space Grotesk';
-  color:white;
-}
-.price small{
-  display:block;
-  color:var(--muted);
-  font:400 10px 'DM Sans';
-}
-.status{
-  font-size:10px;
-  color:var(--cyan);
-  background:#22d3ee15;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:6px 9px;
-}
+.card-content{padding:18px 20px 22px;text-align:center}
+.card h3{font:700 21px 'Space Grotesk';letter-spacing:1px;text-transform:uppercase}
+.card p{color:#aab8c2;font-size:13px;margin:8px 0 14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.chip{font-size:11px;color:#c3d0d8;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.14);border-radius:20px;padding:6px 10px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 16px;text-align:left}
+.price{font:700 22px 'Space Grotesk'}
+.price small{display:block;color:var(--muted);font:400 11px 'DM Sans'}
+.status{font-size:10px;font-weight:700;color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid var(--line);border-radius:20px;padding:6px 10px}
 .card-link{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-  padding:11px;
-  border:1px solid var(--cyan);
-  border-radius:25px;
-  color:var(--cyan);
-  font-size:13px;
-  font-weight:800;
-  transition:.2s;
+  display:flex;justify-content:center;align-items:center;gap:10px;padding:12px;
+  border:1px solid var(--cyan);border-radius:26px;color:var(--cyan);font-size:13px;font-weight:800;transition:.2s;
 }
-.card-link:hover{background:var(--cyan);color:#001017}
+.card-link:hover{background:var(--cyan);color:#001017;box-shadow:0 0 24px rgba(34,211,238,.6)}
 
-/* BEFORE AFTER */
-.comparison{padding:45px 0 75px;border-top:1px solid #ffffff10}
+/* COMPARE */
 .compare-box{
-  position:relative;
-  max-width:950px;
-  height:390px;
-  margin:auto;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#101a22;
+  position:relative;max-width:900px;height:380px;margin:auto;overflow:hidden;
+  border:1px solid var(--line);border-radius:22px;background:#101a22;box-shadow:var(--glow);
 }
-.compare-image{
-  position:absolute;
-  inset:0;
-  background-size:cover;
-  background-position:center;
-}
+.compare-image{position:absolute;inset:0;background-size:cover;background-position:center}
 .compare-before{
-  background-image:linear-gradient(#0003,#0003),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=85');
+  background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=85');
   filter:saturate(.55) brightness(.75);
 }
 .compare-after{
   background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=85');
-  filter:saturate(1.5) contrast(1.12) brightness(1.1);
-  clip-path:inset(0 0 0 50%);
+  filter:saturate(1.5) contrast(1.12) brightness(1.1);clip-path:inset(0 0 0 50%);
 }
-.compare-line{
-  position:absolute;
-  top:0;bottom:0;
-  left:50%;
-  width:3px;
-  background:var(--cyan);
-  box-shadow:0 0 15px var(--cyan);
-  pointer-events:none;
-}
+.compare-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--cyan);box-shadow:0 0 18px var(--cyan);pointer-events:none}
 .compare-line:after{
-  content:"↔";
-  position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:42px;height:42px;
-  display:grid;place-items:center;
-  border-radius:50%;
-  background:var(--cyan);
-  color:#001017;
-  font-size:20px;
-  font-weight:900;
+  content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+  background:var(--cyan);color:#001017;font-size:20px;font-weight:900;box-shadow:0 0 24px var(--cyan);
 }
-.compare-label{
-  position:absolute;
-  top:18px;
-  padding:8px 13px;
-  border-radius:20px;
-  background:#03090dcc;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-.before-label{left:18px}
-.after-label{right:18px;color:var(--cyan)}
-.compare-box input{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0;
-  cursor:ew-resize;
-}
-.compare-note{
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:13px;
-}
+.compare-label{position:absolute;top:18px;padding:8px 14px;border-radius:20px;background:rgba(3,9,13,.8);border:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:800;letter-spacing:1px}
+.before-label{left:18px}.after-label{right:18px;color:var(--cyan);border-color:var(--line)}
+.compare-box input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.compare-note{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
 
-/* FEATURES */
-.features{padding:50px 0 70px;border-top:1px solid #ffffff10}
-.feature-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+/* FEATURES + REVIEWS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature,.review{
+  padding:26px;border:1px solid var(--line);border-radius:22px;
+  background:rgba(8,22,31,.6);transition:.25s;
 }
-.feature{
-  padding:24px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:#09151d;
+.feature:hover{border-color:var(--cyan);box-shadow:0 0 28px rgba(34,211,238,.2)}
+.feature i{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-bottom:16px;
+  font-size:19px;color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid var(--line);
+  box-shadow:0 0 18px rgba(34,211,238,.25);
 }
-.feature i{font-size:23px;color:var(--cyan);margin-bottom:14px}
-.feature h3{font:700 17px 'Space Grotesk';margin-bottom:8px}
-.feature p{font-size:13px;color:var(--muted);line-height:1.6}
-
-/* REVIEWS */
-.reviews{padding:15px 0 70px}
-.review-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.review{
-  padding:22px;
-  border:1px solid #ffffff18;
-  border-radius:13px;
-  background:#09151d;
-}
+.feature h3{font:700 18px 'Space Grotesk';margin-bottom:8px}
+.feature p,.review p{font-size:13px;color:var(--muted);line-height:1.6}
 .stars{color:#f9c74f;font-size:13px;margin-bottom:12px}
-.review p{color:#b4c1ca;font-size:13px;line-height:1.6}
-.review strong{display:block;margin-top:15px;font-size:13px}
+.review strong{display:block;margin-top:14px;font-size:13px}
 .review small{color:var(--muted);font-size:11px}
 
 /* CONTACT */
-.contact{
-  padding:30px;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:linear-gradient(100deg,#0c2832,#09131b);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  margin-bottom:65px;
-}
-.contact h2{font:700 25px 'Space Grotesk'}
-.contact p{color:var(--muted);font-size:13px;margin-top:6px}
-footer{
-  border-top:1px solid #ffffff12;
-  padding:25px 0;
-  color:#84949f;
-  font-size:12px;
-}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.foot b{font:800 17px 'Space Grotesk';color:white}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px}
+.contact h2{font:700 26px 'Space Grotesk'}
+.contact p{color:var(--muted);font-size:14px;margin-top:6px}
+footer{padding:30px 0 36px;color:#84949f;font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot b{font:700 17px 'Space Grotesk';color:white}
 .foot b span{color:var(--cyan)}
-.footlinks{display:flex;gap:20px}
+.footlinks{display:flex;gap:22px}
 .footlinks a:hover{color:var(--cyan)}
 
-/* MOBILE */
-@media(max-width:850px){
-  .wrap{width:calc(100% - 38px)}
-  .links{gap:17px}
-  .hero{grid-template-columns:1fr;padding-top:38px}
-  .hero-art{height:290px}
-  .cards{grid-template-columns:1fr 1fr}
-  .feature-grid,.review-grid{grid-template-columns:1fr 1fr}
+@media(max-width:900px){
+  .links a{padding:10px 12px}
+  .links a i{display:none}
+  .cards,.grid3{grid-template-columns:1fr 1fr}
 }
-@media(max-width:600px){
-  header{height:70px}
-  .brand-name{font-size:21px}
-  .crown{font-size:27px}
+@media(max-width:700px){
+  header{top:10px;padding:0 12px}
+  .nav{height:60px;padding:0 10px 0 20px}
   .discord{display:none}
   .menu{display:block}
   .links{
-    display:none;
-    position:absolute;
-    top:70px;left:0;right:0;
-    background:#061018;
-    padding:20px;
-    flex-direction:column;
-    align-items:flex-start;
-    border-bottom:1px solid var(--line);
+    display:none;position:absolute;top:70px;left:12px;right:12px;flex-direction:column;align-items:stretch;
+    padding:12px;border-radius:24px;background:rgba(6,16,24,.96);border:1px solid var(--line);backdrop-filter:blur(18px);
   }
   .links.open{display:flex}
-  .hero{padding:38px 0 25px;gap:25px}
-  .hero h1{font-size:45px}
+  .links a i{display:inline}
+  .hero{padding-top:44px}
   .hero p{font-size:15px}
-  .hero-art{height:230px}
-  .section-title h2{font-size:27px}
-  .cards,.feature-grid,.review-grid{grid-template-columns:1fr}
-  .photo{height:200px}
-  .compare-box{height:260px}
-  .contact{align-items:flex-start;flex-direction:column;padding:23px}
-  .contact h2{font-size:22px}
-  .foot{flex-direction:column}
+  .hero-art{height:220px}
+  .panel-head{padding:20px}
+  .panel-body{padding:20px}
+  .cards,.grid3{grid-template-columns:1fr}
+  .step{min-width:64px;font-size:11px}
+  .toggle button{padding:10px 14px;font-size:13px}
+  .compare-box{height:250px}
+  .contact{flex-direction:column;align-items:flex-start}
+  .foot{flex-direction:column;align-items:flex-start}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="wrap nav">
-  <a class="brand" href="#home">
-    <i class="fa-solid fa-crown crown"></i>
-    <span class="brand-name">BEAST<span>FX</span></span>
-  </a>
-
-  <nav class="links" id="links">
-    <a href="#home"><i class="fa-solid fa-house"></i> Acasă</a>
-    <a href="#presets"><i class="fa-solid fa-cube"></i> Preseturi</a>
-    <a href="#why"><i class="fa-solid fa-star"></i> De ce BEASTFX</a>
-    <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
-  </nav>
-
-  <a class="discord" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">
-    <i class="fa-brands fa-discord"></i> Intră pe Discord <i class="fa-solid fa-chevron-right"></i>
-  </a>
-
-  <button class="menu" id="menu" aria-label="Meniu">
-    <i class="fa-solid fa-bars"></i>
-  </button>
-</div>
+  <div class="nav">
+    <a class="brand" href="#home"><i class="fa-solid fa-crown crown"></i><span class="brand-name">BEAST<span>FX</span></span></a>
+    <nav class="links" id="links">
+      <a href="#home" class="active"><i class="fa-solid fa-house"></i> Acasă</a>
+      <a href="#presets"><i class="fa-solid fa-cube"></i> Preseturi</a>
+      <a href="#why"><i class="fa-solid fa-star"></i> De ce BEASTFX</a>
+      <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    </nav>
+    <a class="discord" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Intră pe Discord</a>
+    <button class="menu" id="menu" aria-label="Meniu"><i class="fa-solid fa-bars"></i></button>
+  </div>
 </header>
 
-<main>
+<main class="wrap">
 
-<!-- HERO -->
-<section class="wrap hero" id="home">
-  <div>
-    <div class="pill"><i class="dot"></i> FiveM Ready | Preseturi Premium</div>
+<section class="hero" id="home">
+  <div class="pill"><i class="dot"></i> FiveM Ready | Preseturi Premium</div>
+  <h1>Schimbă felul<br>în care vezi <span class="cyan">FiveM.</span></h1>
+  <p>Preseturi grafice realiste și optimizate pentru cea mai bună experiență pe FiveM.</p>
+  <div class="actions">
+    <a class="btn" href="#presets"><i class="fa-solid fa-eye"></i> Vezi preseturi</a>
+    <a class="btn outline" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Intră pe Discord</a>
+  </div>
+  <div class="hero-art"><b>BEAST<span>FX</span></b><small>YOUR GAME. YOUR STYLE.</small></div>
+</section>
 
-    <h1>Schimbă felul<br>în care vezi <span class="cyan">FiveM.</span></h1>
+<section class="block panel" id="presets">
+  <div class="panel-head">
+    <i class="fa-regular fa-circle-check"></i>
+    <div><h2>Alege presetul perfect pentru tine</h2><p>Calitate vizuală, performanță și atmosferă.</p></div>
+  </div>
+  <div class="panel-body">
+    <div class="stepper" aria-label="Pași">
+      <div class="step on"><b>1</b>Alege</div><div class="step-line"></div>
+      <div class="step"><b>2</b>Instalează</div><div class="step-line"></div>
+      <div class="step"><b>3</b>Joacă</div>
+    </div>
 
-    <p>Preseturi grafice realiste și optimizate pentru cea mai bună experiență pe FiveM.</p>
+    <div class="toolbar">
+      <h3><i class="fa-solid fa-medal"></i> Alege presetul</h3>
+      <div class="toggle" id="filter" role="group" aria-label="Filtru preseturi">
+        <button class="on" data-f="all">Toate</button>
+        <button data-f="real">Realist</button>
+        <button data-f="fps">FPS</button>
+        <button data-f="cine">Cinematic</button>
+      </div>
+    </div>
 
-    <div class="actions">
-      <a class="btn" href="#presets"><i class="fa-solid fa-eye"></i> Vezi preseturi <i class="fa-solid fa-chevron-right"></i></a>
-      <a class="btn outline" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Intră pe Discord</a>
+    <div class="cards">
+      <article class="card" data-c="real">
+        <div class="photo one"><span class="tag"><i class="fa-solid fa-gem"></i> Recomandat</span></div>
+        <div class="card-content">
+          <h3>Realistic Clean</h3>
+          <p>Un preset echilibrat, realist și curat, pentru o experiență premium.</p>
+          <div class="chips"><span class="chip">✦ Aspect realist</span><span class="chip">⚡ Performanță bună</span><span class="chip">✓ Legacy</span></div>
+          <div class="price-row"><div class="price">În curând<small>Prețul va fi anunțat</small></div><span class="status">ÎN PREGĂTIRE</span></div>
+          <a class="card-link" href="#contact"><i class="fa-solid fa-arrow-right"></i> Descoperă presetul</a>
+        </div>
+      </article>
+      <article class="card" data-c="fps">
+        <div class="photo two"><span class="tag"><i class="fa-solid fa-bolt"></i> FPS Boost</span></div>
+        <div class="card-content">
+          <h3>BEAST FPS</h3>
+          <p>Un preset orientat spre performanță, cu un aspect vizual curat.</p>
+          <div class="chips"><span class="chip">⚡ FPS focus</span><span class="chip">⚙ Aspect curat</span><span class="chip">✓ Low-end friendly</span></div>
+          <div class="price-row"><div class="price">În curând<small>Prețul va fi anunțat</small></div><span class="status">ÎN PREGĂTIRE</span></div>
+          <a class="card-link" href="#contact"><i class="fa-solid fa-arrow-right"></i> Descoperă presetul</a>
+        </div>
+      </article>
+      <article class="card" data-c="cine">
+        <div class="photo three"><span class="tag"><i class="fa-solid fa-star"></i> Premium</span></div>
+        <div class="card-content">
+          <h3>Cinematic</h3>
+          <p>O atmosferă cinematică, culori intense și un stil vizual aparte.</p>
+          <div class="chips"><span class="chip">★ Atmosferă cinematică</span><span class="chip">◈ Detalii</span><span class="chip">✓ FiveM</span></div>
+          <div class="price-row"><div class="price">În curând<small>Prețul va fi anunțat</small></div><span class="status">ÎN PREGĂTIRE</span></div>
+          <a class="card-link" href="#contact"><i class="fa-solid fa-arrow-right"></i> Descoperă presetul</a>
+        </div>
+      </article>
     </div>
   </div>
+</section>
 
-  <div class="hero-art">
-    <div class="art-logo">
-      <b>BEAST<span>FX</span></b>
-      <small>YOUR GAME. YOUR STYLE.</small>
+<section class="block panel">
+  <div class="panel-head">
+    <i class="fa-solid fa-wand-magic-sparkles"></i>
+    <div><h2>Vezi diferența BEASTFX</h2><p>Mută cursorul pentru a compara cele două variante.</p></div>
+  </div>
+  <div class="panel-body">
+    <div class="compare-box">
+      <div class="compare-image compare-before"></div>
+      <div class="compare-image compare-after" id="after"></div>
+      <span class="compare-label before-label">ORIGINAL</span>
+      <span class="compare-label after-label">BEASTFX</span>
+      <div class="compare-line" id="line"></div>
+      <input type="range" min="0" max="100" value="50" id="slider" aria-label="Compară imaginile">
     </div>
+    <p class="compare-note">Comparație demonstrativă de design — vom înlocui imaginile cu capturi reale din FiveM.</p>
   </div>
 </section>
 
-<!-- PRESETURI -->
-<section class="wrap catalog" id="presets">
-  <div class="section-title">
-    <div class="eyebrow">PRESETURI</div>
-    <h2>Alege presetul perfect <span class="cyan">pentru tine</span></h2>
-    <p>Calitate vizuală, performanță și atmosferă.</p>
+<section class="block panel" id="why">
+  <div class="panel-head">
+    <i class="fa-solid fa-star"></i>
+    <div><h2>Mai mult decât un preset</h2><p>De ce să alegi BEASTFX.</p></div>
   </div>
-
-  <div class="cards">
-
-    <article class="card">
-      <div class="photo one">
-        <span class="tag"><i class="fa-solid fa-gem"></i> Recomandat</span>
-      </div>
-      <div class="card-content">
-        <h3>Realistic Clean</h3>
-        <p>Un preset echilibrat, realist și curat, pentru o experiență premium.</p>
-        <div class="chips">
-          <span class="chip">✦ Aspect realist</span>
-          <span class="chip">⚡ Performanță bună</span>
-          <span class="chip">✓ Legacy</span>
-        </div>
-        <div class="price-row">
-          <div class="price">În curând<small>Prețul va fi anunțat</small></div>
-          <span class="status">ÎN PREGĂTIRE</span>
-        </div>
-        <a class="card-link" href="#contact"><i class="fa-solid fa-arrow-right"></i> Descoperă presetul</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="photo two">
-        <span class="tag"><i class="fa-solid fa-bolt"></i> FPS Boost</span>
-      </div>
-      <div class="card-content">
-        <h3>BEAST FPS</h3>
-        <p>Un preset orientat spre performanță, cu un aspect vizual curat.</p>
-        <div class="chips">
-          <span class="chip">⚡ FPS focus</span>
-          <span class="chip">⚙ Aspect curat</span>
-          <span class="chip">✓ Low-end friendly</span>
-        </div>
-        <div class="price-row">
-          <div class="price">În curând<small>Prețul va fi anunțat</small></div>
-          <span class="status">ÎN PREGĂTIRE</span>
-        </div>
-        <a class="card-link" href="#contact"><i class="fa-solid fa-arrow-right"></i> Descoperă presetul</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="photo three">
-        <span class="tag"><i class="fa-solid fa-star"></i> Premium</span>
-      </div>
-      <div class="card-content">
-        <h3>Cinematic</h3>
-        <p>O atmosferă cinematică, culori intense și un stil vizual aparte.</p>
-        <div class="chips">
-          <span class="chip">★ Atmosferă cinematică</span>
-          <span class="chip">◈ Detalii</span>
-          <span class="chip">✓ FiveM</span>
-        </div>
-        <div class="price-row">
-          <div class="price">În curând<small>Prețul va fi anunțat</small></div>
-          <span class="status">ÎN PREGĂTIRE</span>
-        </div>
-        <a class="card-link" href="#contact"><i class="fa-solid fa-arrow-right"></i> Descoperă presetul</a>
-      </div>
-    </article>
-
+  <div class="panel-body grid3">
+    <article class="feature"><i class="fa-solid fa-wand-magic-sparkles"></i><h3>Aspect premium</h3><p>Culori, lumină și atmosferă atent ajustate pentru un look deosebit.</p></article>
+    <article class="feature"><i class="fa-solid fa-gauge-high"></i><h3>Performanță</h3><p>Preseturi cu obiective diferite, inclusiv variante orientate spre FPS.</p></article>
+    <article class="feature"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Instalare simplă</h3><p>Instrucțiuni clare pentru instalare și configurare în FiveM.</p></article>
   </div>
 </section>
 
-<!-- BEFORE / AFTER -->
-<section class="wrap comparison">
-  <div class="section-title">
-    <div class="eyebrow">COMPARAȚIE VIZUALĂ</div>
-    <h2>Vezi diferența <span class="cyan">BEASTFX</span></h2>
-    <p>Mută cursorul pentru a compara cele două variante.</p>
+<section class="block panel">
+  <div class="panel-head">
+    <i class="fa-regular fa-comments"></i>
+    <div><h2>Experiența BEASTFX</h2><p>Recenziile reale vor apărea aici după lansare.</p></div>
   </div>
-
-  <div class="compare-box" id="compare">
-    <div class="compare-image compare-before"></div>
-    <div class="compare-image compare-after" id="after"></div>
-    <span class="compare-label before-label">ORIGINAL</span>
-    <span class="compare-label after-label">BEASTFX</span>
-    <div class="compare-line" id="line"></div>
-    <input type="range" min="0" max="100" value="50" id="slider" aria-label="Compară imaginile">
-  </div>
-  <p class="compare-note">Comparație demonstrativă de design — vom înlocui imaginile cu capturi reale din FiveM.</p>
-</section>
-
-<!-- DE CE BEASTFX -->
-<section class="wrap features" id="why">
-  <div class="section-title">
-    <div class="eyebrow">DE CE BEASTFX</div>
-    <h2>Mai mult decât un <span class="cyan">preset.</span></h2>
-  </div>
-
-  <div class="feature-grid">
-    <article class="feature">
-      <i class="fa-solid fa-wand-magic-sparkles"></i>
-      <h3>Aspect premium</h3>
-      <p>Culori, lumină și atmosferă atent ajustate pentru un look deosebit.</p>
-    </article>
-    <article class="feature">
-      <i class="fa-solid fa-gauge-high"></i>
-      <h3>Performanță</h3>
-      <p>Preseturi cu obiective diferite, inclusiv variante orientate spre FPS.</p>
-    </article>
-    <article class="feature">
-      <i class="fa-solid fa-screwdriver-wrench"></i>
-      <h3>Instalare simplă</h3>
-      <p>Instrucțiuni clare pentru instalare și configurare în FiveM.</p>
-    </article>
+  <div class="panel-body grid3">
+    <article class="review"><div class="stars">★★★★★</div><p>Loc rezervat pentru feedback-ul unui client după lansarea presetului.</p><strong>Comunitatea BEASTFX</strong><small>Recenzie demonstrativă</small></article>
+    <article class="review"><div class="stars">★★★★★</div><p>Loc rezervat pentru feedback-ul unui client după lansarea presetului.</p><strong>Comunitatea BEASTFX</strong><small>Recenzie demonstrativă</small></article>
+    <article class="review"><div class="stars">★★★★★</div><p>Loc rezervat pentru feedback-ul unui client după lansarea presetului.</p><strong>Comunitatea BEASTFX</strong><small>Recenzie demonstrativă</small></article>
   </div>
 </section>
 
-<!-- RECENZII -->
-<section class="wrap reviews">
-  <div class="section-title">
-    <div class="eyebrow">COMUNITATE</div>
-    <h2>Experiența <span class="cyan">BEASTFX</span></h2>
-    <p>Recenziile reale vor apărea aici după lansare.</p>
-  </div>
-
-  <div class="review-grid">
-    <article class="review">
-      <div class="stars">★★★★★</div>
-      <p>Loc rezervat pentru feedback-ul unui client după lansarea presetului.</p>
-      <strong>Comunitatea BEASTFX</strong>
-      <small>Recenzie demonstrativă</small>
-    </article>
-    <article class="review">
-      <div class="stars">★★★★★</div>
-      <p>Loc rezervat pentru feedback-ul unui client după lansarea presetului.</p>
-      <strong>Comunitatea BEASTFX</strong>
-      <small>Recenzie demonstrativă</small>
-    </article>
-    <article class="review">
-      <div class="stars">★★★★★</div>
-      <p>Loc rezervat pentru feedback-ul unui client după lansarea presetului.</p>
-      <strong>Comunitatea BEASTFX</strong>
-      <small>Recenzie demonstrativă</small>
-    </article>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="wrap contact" id="contact">
+<section class="block panel contact" id="contact">
   <div>
     <h2>Pregătit să vezi FiveM diferit?</h2>
     <p>Intră pe Discord pentru noutăți, suport și lansări BEASTFX.</p>
   </div>
-  <a class="btn" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">
-    <i class="fa-brands fa-discord"></i> Intră pe Discord
-  </a>
+  <a class="btn" href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Intră pe Discord</a>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <b>BEAST<span>FX</span></b>
-      <p style="margin-top:7px">© 2026 BEASTFX. Toate drepturile rezervate.</p>
-    </div>
+    <div><b>BEAST<span>FX</span></b><p style="margin-top:6px">© 2026 BEASTFX. Toate drepturile rezervate.</p></div>
     <div class="footlinks">
       <a href="#home">Acasă</a>
       <a href="#presets">Preseturi</a>
-      <a href="https://discord.gg/7GcvJmGYNp" target="_blank">Discord</a>
-      <a href="https://www.tiktok.com/@beast17xy" target="_blank">TikTok</a>
+      <a href="https://discord.gg/7GcvJmGYNp" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.tiktok.com/@beast17xy" target="_blank" rel="noopener">TikTok</a>
     </div>
   </div>
 </footer>
 
 <script>
-const menu=document.getElementById('menu');
-const links=document.getElementById('links');
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 
-menu.addEventListener('click',()=>{
-  links.classList.toggle('open');
-});
-
-links.querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click',()=>{
-    links.classList.remove('open');
+// navbar active state follows scroll
+const navA=[...links.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+    }
   });
-});
+},{rootMargin:'-40% 0px -55% 0px'});
+['home','presets','why','contact'].forEach(id=>io.observe(document.getElementById(id)));
 
-const slider=document.getElementById('slider');
-const after=document.getElementById('after');
-const line=document.getElementById('line');
+// preset filter
+const btns=document.querySelectorAll('#filter button'),cards=document.querySelectorAll('.card');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.classList.toggle('on',x===b));
+  cards.forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f);
+}));
 
+// before/after
+const slider=document.getElementById('slider'),after=document.getElementById('after'),line=document.getElementById('line');
 slider.addEventListener('input',()=>{
-  const value=slider.value;
-  after.style.clipPath=`inset(0 0 0 ${value}%)`;
-  line.style.left=value+'%';
+  after.style.clipPath=`inset(0 0 0 ${slider.value}%)`;
+  line.style.left=slider.value+'%';
 });
 </script>
-
 </body>
 </html>
