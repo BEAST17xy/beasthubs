@@ -8,16 +8,12 @@
 <style>
 :root{color-scheme:dark;--c:#00ffff;--dark:#eef2f4;--text:#c3ccd1;--line:#3a444b;--bg:#1b2024;--card:#252c31;--ink:#111619}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 header{text-align:center;padding:48px 20px 36px;background:linear-gradient(180deg,#2a3238,#1b2024);border-bottom:4px solid var(--c)}
 header img{width:180px;max-width:55%;filter:drop-shadow(0 8px 18px rgba(0,190,200,.35))}
 h1{color:var(--dark);font-size:clamp(1.8rem,5vw,3rem);letter-spacing:2px;text-transform:uppercase;margin-top:14px}
 header p{max-width:720px;margin:12px auto 0}
-nav{position:sticky;top:0;z-index:5;background:rgba(33,39,44,.96);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:12px 16px}
-nav a{white-space:nowrap;text-decoration:none;color:var(--dark);font-weight:600;font-size:.9rem;padding:6px 14px;border-radius:30px;background:var(--bg);border:1px solid var(--line);margin:0 auto}
-nav a:hover{background:var(--c);border-color:var(--c);color:var(--ink)}
-main{max-width:1100px;margin:0 auto;padding:28px 16px}
 #q{display:block;width:100%;max-width:520px;margin:0 auto;padding:13px 22px;font-size:1rem;border-radius:40px;border:2px solid var(--line);outline:none;background:var(--card);color:var(--dark)}
 #q:focus{border-color:var(--c);box-shadow:0 0 0 4px rgba(0,255,255,.2)}
 h2{color:var(--dark);margin:42px 0 18px;display:flex;align-items:center;gap:12px;font-size:1.5rem}
@@ -37,6 +33,17 @@ strong,.lead{color:var(--dark);font-weight:700}
 .tag{display:inline-block;background:rgba(0,255,255,.1);border:1px solid var(--c);color:var(--dark);border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:600;margin:6px 0}
 #none{text-align:center;margin-top:30px}
 footer{background:#14181b;color:#c3ccd1;text-align:center;padding:26px 16px;border-top:4px solid var(--c)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1150px;margin:0 auto;padding:28px 16px;align-items:start}
+nav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;counter-reset:m}
+nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:8px;border-left:3px solid transparent}
+nav a::before{counter-increment:m;content:counter(m,decimal-leading-zero);color:var(--c);font-size:.8rem}
+nav a:hover{background:var(--bg);border-left-color:var(--c);color:var(--dark)}
+main{min-width:0}
+#q{max-width:none!important;border-radius:12px!important}
+h2{margin-top:36px!important}
+.grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.card{border-top-width:1px!important;border-left:4px solid var(--c)!important}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr}nav a{font-size:.85rem;padding:8px;gap:8px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -47,6 +54,7 @@ footer{background:#14181b;color:#c3ccd1;text-align:center;padding:26px 16px;bord
 <p><strong>Regulament General RolePlay</strong></p>
 <p>Prin conectarea la server, confirmați că sunteți de acord cu regulamentul de mai jos. Orice încălcare a acestuia va atrage sancțiuni! Sancțiunile pot varia de la avertismente, admin jailuri, warn-uri până la ban-uri temporare sau chiar permanente.</p>
 </header>
+<div class="layout">
 <nav><a href="#definitii">Definiții generale</a><a href="#abateri">Abateri RP</a><a href="#moarte">Moarte și comă</a><a href="#comportament">Comportament</a><a href="#gameplay">Gameplay</a><a href="#zone">Zone</a><a href="#economie">Economie și joburi</a><a href="#ilegal">Ilegalități și mafii</a><a href="#politie">Poliție</a><a href="#altele">Alte reguli</a></nav>
 <main>
 <input id="q" type="search" placeholder="Caută o regulă (ex: VDM, SafeZone, AFK)">
@@ -134,6 +142,7 @@ footer{background:#14181b;color:#c3ccd1;text-align:center;padding:26px 16px;bord
 <article class="card"><h3>Alte Informații</h3><p>Sunetul trebuie rolat exact așa cum se aude.</p><p>Pe stație, numele trebuie rolate sub formă de porecle.</p><span class="tag">➤ Roleplay-ul se termina atunci cand nu mai e nimeni în jurul tău și nu se mai interacționează cu tine sau cand ai cap și persoana care iti ofera trusa iti declara decesul.</span></article>
 </div></section>
 </main>
+</div>
 <footer>© Relax Romania · Prin conectarea la server, accepți acest regulament.</footer>
 <script>
 var q=document.getElementById('q');
